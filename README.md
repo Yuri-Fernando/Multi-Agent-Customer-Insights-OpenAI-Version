@@ -1,6 +1,8 @@
-# Multi-Agent Customer Insights — OpenAI Version
+# 🧠 Multi-Agent Customer Insights (OpenAI Version) — pipeline multiagente que transforma dados de cliente em relatório de insights
 
-### Multi-Agent AI · Customer Intelligence · LLM Orchestration · Research · Analysis · Strategy
+### Python · OpenAI · Multi-Agent System · Embeddings · Vector Store · pytest · GitHub Actions
+
+![python](https://img.shields.io/badge/python-3-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
 
 ## Status
 
@@ -10,9 +12,11 @@ Pipeline multiagente para geração de **insights de clientes**, utilizando agen
 
 O projeto foi estruturado para demonstrar **clareza arquitetural, separação de responsabilidades, extensibilidade e boas práticas de engenharia**, mantendo a lógica de negócio desacoplada do provedor de LLM.
 
+> O código-fonte está versionado de forma compactada em [`Multiagente.rar`](Multiagente.rar) (ver [Estrutura do repositório](#-estrutura-do-repositório)); por isso o workflow de CI contido no arquivo não roda como GitHub Actions neste repositório.
+
 ---
 
-## Sobre o projeto
+## Descrição / Contexto
 
 O sistema recebe dados estruturados de um cliente e distribui essas informações entre agentes especializados, consolidando os resultados em um relatório final.
 
@@ -37,7 +41,7 @@ A arquitetura permite adicionar novos agentes, substituir modelos, ajustar promp
 
 ---
 
-## Objetivo
+## 🎯 Objetivo
 
 Criar um pipeline de IA capaz de:
 
@@ -52,7 +56,7 @@ O design permite evoluir o sistema para diferentes fontes de dados e cenários d
 
 ---
 
-## Como funciona o pipeline
+## ⚙️ Funcionamento — Como funciona o pipeline
 
 ### Entrada
 
@@ -105,7 +109,7 @@ core/base_agent.py
 
 ---
 
-## Arquitetura
+## 🏗️ Arquitetura
 
 ```text
                     Customer Data
@@ -209,7 +213,7 @@ O registro de agentes permite incorporar novas implementações sem modificar o 
 
 ## CI/CD com GitHub Actions
 
-O projeto possui configuração de CI utilizando GitHub Actions.
+O projeto possui configuração de CI utilizando GitHub Actions (`Multiagente/.github/workflows/ci.yml`, dentro de `Multiagente.rar`; como está compactado, não é executado pelo GitHub neste repositório).
 
 O pipeline automatiza:
 
@@ -239,7 +243,38 @@ Essa estrutura contribui para manter o projeto reproduzível e facilitar a valid
 
 ---
 
-## Estrutura do Projeto
+## 📁 Estrutura do repositório
+
+Conteúdo versionado na raiz:
+
+```text
+Multi-Agent-Customer-Insights-OpenAI-Version/
+├── Multiagente.rar                      # código-fonte compactado (ver abaixo)
+├── Captura de tela 2025-11-19 *.jpg     # 4 capturas de tela da execução
+└── README.md
+```
+
+Conteúdo de `Multiagente.rar` (listado nesta revisão, sem ambientes virtuais e caches):
+
+```text
+Multiagente/
+├── .github/workflows/ci.yml
+├── readme.md · requirements.txt · pyproject.toml · main.ipynb
+├── src/            # __init__.py, orchestrator.py, main.ipynb
+├── agents/         # research_agent.py, analysis_agent.py, strategy_agent.py
+├── core/           # models.py
+├── implementations/
+│   ├── openai_agents/     # orchestrator_openai.py, research/analysis/strategy/report_openai.py, openai_agents.py
+│   ├── crewai_agents/     # crewai_agents.py
+│   └── langchain_agents/  # langchain_agents.py
+├── tools/          # embeddings.py, vectorstore.py, semantic_search.py
+├── utils/          # data_loader.py, prompts.py, memory.py
+├── data/           # mock_customers.json, mock_transactions.json
+└── tests/          # test_orchestrator.py, test_research_agent.py, test_analysis_agent.py,
+                    # test_strategy_agent.py, test_vectorstore.py
+```
+
+Estrutura de referência descrita na versão anterior deste README (organização-alvo; difere em parte da listagem real acima):
 
 ```text
 Multi-Agent-Customer-Insights-OpenAI-Version/
@@ -338,7 +373,7 @@ Conjunto de funções auxiliares para:
 
 ---
 
-## Como executar
+## ▶️ Como rodar localmente
 
 ### Pré-requisitos
 
@@ -350,9 +385,11 @@ Conjunto de funções auxiliares para:
 ### Clonar
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/Yuri-Fernando/Multi-Agent-Customer-Insights-OpenAI-Version.git
 cd Multi-Agent-Customer-Insights-OpenAI-Version
 ```
+
+Extraia `Multiagente.rar` (por exemplo com 7-Zip ou WinRAR) e trabalhe dentro da pasta `Multiagente/`. Na listagem real, o `requirements.txt` fica na raiz de `Multiagente/`.
 
 ### Criar ambiente virtual
 
@@ -376,7 +413,7 @@ source venv/bin/activate
 pip install -r src/requirements.txt
 ```
 
-Configure as variáveis de ambiente necessárias conforme a configuração do projeto.
+Configure as variáveis de ambiente necessárias conforme a configuração do projeto (ex.: `OPENAI_API_KEY`). Comandos não reexecutados nesta revisão de documentação.
 
 ---
 
@@ -424,7 +461,7 @@ O pipeline de CI também executa os testes automaticamente nas alterações subm
 
 ---
 
-## Tecnologias
+## 🛠️ Tecnologias
 
 | Categoria | Tecnologias |
 |---|---|
@@ -439,7 +476,7 @@ O pipeline de CI também executa os testes automaticamente nas alterações subm
 
 ---
 
-## Casos de uso
+## 🚀 Aplicações — Casos de uso
 
 ### Customer Intelligence
 
@@ -487,7 +524,7 @@ Inclusão de agentes especializados em análise financeira.
 
 ---
 
-## Limitações
+## ⚠️ Limitações
 
 - A qualidade das análises depende dos dados fornecidos;
 - A qualidade das respostas depende do modelo LLM utilizado;
@@ -498,7 +535,15 @@ Inclusão de agentes especializados em análise financeira.
 
 ---
 
-## Melhorias Futuras
+## 🗺️ Roadmap
+
+**F0 — Pipeline multiagente** ✅ Concluída — Research/Analysis/Strategy + Orchestrator + Report Builder, conforme o código em `Multiagente.rar`.
+
+**F1 — Variantes de framework** 🟡 Parcial — `implementations/` contém pastas para OpenAI, CrewAI e LangChain; esta versão do repositório é a OpenAI.
+
+**F2 — Melhorias futuras** ⏳ Planejada — itens abaixo, nenhum implementado nesta versão.
+
+### 🔮 Melhorias Futuras
 
 - Pipeline assíncrono;
 - Integração com bancos de dados;
@@ -518,7 +563,19 @@ Inclusão de agentes especializados em análise financeira.
 
 ---
 
-## Status Final
+## 🖼️ Evidências
+
+<p align="center">
+<a href="Captura%20de%20tela%202025-11-19%20153235.jpg"><img src="Captura%20de%20tela%202025-11-19%20153235.jpg" width="420"></a>
+<a href="Captura%20de%20tela%202025-11-19%20153257.jpg"><img src="Captura%20de%20tela%202025-11-19%20153257.jpg" width="420"></a>
+<a href="Captura%20de%20tela%202025-11-19%20153317.jpg"><img src="Captura%20de%20tela%202025-11-19%20153317.jpg" width="420"></a>
+<a href="Captura%20de%20tela%202025-11-19%20153356.jpg"><img src="Captura%20de%20tela%202025-11-19%20153356.jpg" width="420"></a>
+<br><sub>Capturas de tela versionadas no repositório (19/11/2025).</sub>
+</p>
+
+---
+
+## Status
 
 🟢 **Concluído**
 
@@ -542,16 +599,17 @@ O projeto permanece como uma base de portfólio e referência técnica para expe
 
 ---
 
-## Licença
-
-Consulte a licença definida no repositório.
-
----
-
-## Autor
+## 🤖 Autor
 
 **Yuri Fernando Dubbern**
 
-AI/ML Engineer · Generative AI · Agentic AI · Multi-Agent Systems · Data Engineering
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 [LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor.
