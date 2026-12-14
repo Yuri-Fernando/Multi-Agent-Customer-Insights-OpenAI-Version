@@ -12,7 +12,7 @@ Pipeline multiagente para geração de **insights de clientes**, utilizando agen
 
 O projeto foi estruturado para demonstrar **clareza arquitetural, separação de responsabilidades, extensibilidade e boas práticas de engenharia**, mantendo a lógica de negócio desacoplada do provedor de LLM.
 
-> O código-fonte está versionado de forma compactada em [`Multiagente.rar`](Multiagente.rar) (ver [Estrutura do repositório](#-estrutura-do-repositório)); por isso o workflow de CI contido no arquivo não roda como GitHub Actions neste repositório.
+> **Código-fonte em republicação.** O pacote compactado antigo (`Multiagente.rar`) foi removido do repositório e do histórico por segurança. O código será publicado novamente como arquivos versionados normais. Até lá, este README documenta a arquitetura, o funcionamento e as evidências.
 
 ---
 
@@ -213,7 +213,7 @@ O registro de agentes permite incorporar novas implementações sem modificar o 
 
 ## CI/CD com GitHub Actions
 
-O projeto possui configuração de CI utilizando GitHub Actions (`Multiagente/.github/workflows/ci.yml`, dentro de `Multiagente.rar`; como está compactado, não é executado pelo GitHub neste repositório).
+O projeto possui configuração de CI utilizando GitHub Actions (`.github/workflows/ci.yml`; volta a rodar no GitHub quando o código for republicado).
 
 O pipeline automatiza:
 
@@ -249,12 +249,11 @@ Conteúdo versionado na raiz:
 
 ```text
 Multi-Agent-Customer-Insights-OpenAI-Version/
-├── Multiagente.rar                      # código-fonte compactado (ver abaixo)
 ├── Captura de tela 2025-11-19 *.jpg     # 4 capturas de tela da execução
 └── README.md
 ```
 
-Conteúdo de `Multiagente.rar` (listado nesta revisão, sem ambientes virtuais e caches):
+Estrutura do código (a ser republicada; listada a partir do pacote original, sem ambientes virtuais e caches):
 
 ```text
 Multiagente/
@@ -389,7 +388,7 @@ git clone https://github.com/Yuri-Fernando/Multi-Agent-Customer-Insights-OpenAI-
 cd Multi-Agent-Customer-Insights-OpenAI-Version
 ```
 
-Extraia `Multiagente.rar` (por exemplo com 7-Zip ou WinRAR) e trabalhe dentro da pasta `Multiagente/`. Na listagem real, o `requirements.txt` fica na raiz de `Multiagente/`.
+> Os passos abaixo valem quando o código for republicado. O `requirements.txt` fica na raiz de `Multiagente/`.
 
 ### Criar ambiente virtual
 
@@ -537,7 +536,7 @@ Inclusão de agentes especializados em análise financeira.
 
 ## 🗺️ Roadmap
 
-**F0 — Pipeline multiagente** ✅ Concluída — Research/Analysis/Strategy + Orchestrator + Report Builder, conforme o código em `Multiagente.rar`.
+**F0 — Pipeline multiagente** ✅ Concluída — Research/Analysis/Strategy + Orchestrator + Report Builder, conforme o código original (em republicação).
 
 **F1 — Variantes de framework** 🟡 Parcial — `implementations/` contém pastas para OpenAI, CrewAI e LangChain; esta versão do repositório é a OpenAI.
 
