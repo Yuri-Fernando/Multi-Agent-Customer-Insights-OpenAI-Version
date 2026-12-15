@@ -20,21 +20,10 @@ O projeto foi estruturado para demonstrar **clareza arquitetural, separação de
 
 O sistema recebe dados estruturados de um cliente e distribui essas informações entre agentes especializados, consolidando os resultados em um relatório final.
 
-```text
-Customer Data
-      ↓
-Orchestrator
-      ↓
-┌──────────────┬───────────────┬───────────────┐
-│ Research     │ Analysis      │ Strategy      │
-│ Agent        │ Agent         │ Agent         │
-└──────────────┴───────────────┴───────────────┘
-      ↓
-Structured Insights
-      ↓
-Report Builder
-      ↓
-Final Customer Report
+```mermaid
+flowchart LR
+    D["Customer Data"] --> O["Orchestrator"] --> R["Research"] & A["Analysis"] & S["Strategy"]
+    R & A & S --> I["Structured Insights"] --> B["Report Builder"] --> F(["Final Customer Report"])
 ```
 
 A arquitetura permite adicionar novos agentes, substituir modelos, ajustar prompts e expandir o pipeline sem alterar o código principal.
@@ -111,29 +100,11 @@ core/base_agent.py
 
 ## 🏗️ Arquitetura
 
-```text
-                    Customer Data
-                         │
-                         ▼
-                 ┌───────────────┐
-                 │  Orchestrator │
-                 └───────┬───────┘
-                         │
-          ┌──────────────┼──────────────┐
-          ▼              ▼              ▼
-   ┌────────────┐ ┌────────────┐ ┌────────────┐
-   │  Research  │ │  Analysis  │ │  Strategy  │
-   │    Agent   │ │    Agent   │ │    Agent   │
-   └──────┬─────┘ └──────┬─────┘ └──────┬─────┘
-          │              │              │
-          └──────────────┼──────────────┘
-                         ▼
-                 ┌───────────────┐
-                 │ Report Builder│
-                 └───────┬───────┘
-                         ▼
-                 Final Customer
-                     Insights
+```mermaid
+flowchart TB
+    D["Customer Data"] --> O["Orchestrator"]
+    O --> R["Research Agent"] & A["Analysis Agent"] & S["Strategy Agent"]
+    R & A & S --> B["Report Builder"] --> F(["Final Customer Insights"])
 ```
 
 ---
@@ -225,18 +196,9 @@ O pipeline automatiza:
 
 Fluxo:
 
-```text
-Git Push / Pull Request
-          ↓
-   GitHub Actions
-          ↓
-       Tests
-          ↓
-        Lint
-          ↓
-    Validation
-          ↓
-   Pipeline Status
+```mermaid
+flowchart LR
+    P["Push / Pull Request"] --> G["GitHub Actions"] --> T["Tests"] --> L["Lint"] --> V["Validation"] --> S(["Status"])
 ```
 
 Essa estrutura contribui para manter o projeto reproduzível e facilitar a validação das alterações.
@@ -263,67 +225,13 @@ Multiagente/
 ├── agents/         # research_agent.py, analysis_agent.py, strategy_agent.py
 ├── core/           # models.py
 ├── implementations/
-│   ├── openai_agents/     # orchestrator_openai.py, research/analysis/strategy/report_openai.py, openai_agents.py
+│   ├── openai_agents/     # orquestrador e agentes via OpenAI SDK
 │   ├── crewai_agents/     # crewai_agents.py
 │   └── langchain_agents/  # langchain_agents.py
 ├── tools/          # embeddings.py, vectorstore.py, semantic_search.py
 ├── utils/          # data_loader.py, prompts.py, memory.py
 ├── data/           # mock_customers.json, mock_transactions.json
-└── tests/          # test_orchestrator.py, test_research_agent.py, test_analysis_agent.py,
-                    # test_strategy_agent.py, test_vectorstore.py
-```
-
-Estrutura de referência descrita na versão anterior deste README (organização-alvo; difere em parte da listagem real acima):
-
-```text
-Multi-Agent-Customer-Insights-OpenAI-Version/
-│
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-│
-├── data/
-│   ├── samples/
-│   └── outputs/
-│
-├── src/
-│   ├── main.py
-│   ├── env.py
-│   ├── pyproject.toml
-│   ├── requirements.txt
-│   │
-│   ├── core/
-│   │   ├── base_agent.py
-│   │   ├── orchestrator.py
-│   │   ├── report_builder.py
-│   │   └── types.py
-│   │
-│   ├── implementations/
-│   │   ├── research_agent.py
-│   │   ├── analysis_agent.py
-│   │   ├── strategy_agent.py
-│   │   └── __init__.py
-│   │
-│   ├── agents/
-│   │   ├── registry.py
-│   │   └── __init__.py
-│   │
-│   ├── tools/
-│   │   ├── llm_client.py
-│   │   ├── embeddings.py
-│   │   └── vector_store.py
-│   │
-│   └── utils/
-│       ├── io.py
-│       ├── sanitize.py
-│       └── logger.py
-│
-├── tests/
-│   ├── test_agents.py
-│   ├── test_orchestrator.py
-│   └── test_report_builder.py
-│
-└── README.md
+└── tests/          # orquestrador, 3 agentes e vectorstore
 ```
 
 ---
